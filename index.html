@@ -27,22 +27,22 @@
                 </p>
             </div>
         </div>
-        <nav class="site-nav">
-            <div class="container nav-inner">
-                <a href="#about">About</a>
-                <a href="#news">News</a>
-                <a href="#publications">Publications</a>
-                <a href="#experience">Experience</a>
-            </div>
-        </nav>
     </header>
+
+    <nav class="site-nav">
+        <div class="container nav-inner">
+            <a href="#about">About</a>
+            <a href="#news">News</a>
+            <a href="#publications">Publications</a>
+            <a href="#experience">Experience</a>
+        </div>
+    </nav>
 
     <main class="container">
         <section id="about" class="section">
             <h2>About</h2>
-            <p>I am currently a fourth-year Ph.D. candidate in Aeronautical and Astronautical Science and Technology at Northwestern Polytechnical University under the supervision of <a href="http://www.adv-ci.com/blog/" target="_blank">Prof. Shuhui Bu</a>, expected to graduate in 2026.</p>
-            <p>My research began with UAV rapid mapping, focusing on real-time generation of georeferenced orthoimages, elevation maps, and dense point clouds. This system has been commercialized and deployed across multiple universities and research institutes. Subsequently, I conducted research on single-agent 3D Gaussian Splatting (3DGS) based SLAM systems and multi-agent 2D Surfel SLAM systems. In multi-agent systems, I explored UWB-based mutual localization, independently developed a decentralized mesh-networked VTOL fixed-wing cluster flight system, investigated agent-based cluster fixed-wing operations, and explored the advantages of vision foundation models in 3DGS scene construction. Currently, my research interests include open-vocabulary environment representation and Vision-Language-Action (VLA) models.</p>
-            <p>Beyond academia, I serve as the Technical Lead at multiple startup companies, where I lead the development of commercial SLAM and 3D reconstruction hardware and software solutions for cluster systems. This dual expertise allows me to effectively bridge theoretical research with practical industry applications, delivering innovative solutions that advance both academic knowledge and commercial deployment.</p>
+            <p>I am a Ph.D. candidate in Aeronautical and Astronautical Science and Technology at Northwestern Polytechnical University, advised by <a href="http://www.adv-ci.com/blog/" target="_blank">Prof. Shuhui Bu</a>. My research focuses on differentiable rendering, SLAM, and 3D reconstruction, with recent interests in open-vocabulary scene representations and vision-language-action models.</p>
+            <p>Alongside my research, I work with startup teams to turn SLAM and 3D reconstruction methods into deployed systems for UAV mapping and multi-agent collaboration. I enjoy working across research and engineering, from developing new methods to building reliable hardware and software for real-world use.</p>
 
             <h3 class="subsection-title">Education</h3>
             <div class="education-list">
@@ -96,8 +96,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">LargeGS: Efficient Gaussian Splatting Training for Large-Scale UAV Scene Reconstruction</h4>
                         <p class="authors"><strong>Lin Chen</strong>, Yuhang Guo, Zhenyu Xia, Pengcheng Han, Shuhui Bu*</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Aerial surveys acquired by unmanned aerial vehicles (UAVs) can contain thousands of overlapping photographs. Reconstructing a large scene from these images with 3D Gaussian splatting enables interactive inspection from new viewpoints, but training can exceed the memory of a single graphics processing unit (GPU). Keeping appearance parameters and optimizer states in host memory alleviates this constraint at the cost of frequent data transfers and repeated copying. We propose LargeGS, a view-adaptive training pipeline that uses the Gaussians selected for each camera to organize appearance transfers and size temporary rendering buffers. Within this pipeline, a factored spherical harmonic gradient representation allows the host optimizer to update 48 color coefficients per Gaussian from six values per view. During density control, a lineage-based refinement algorithm tracks how Gaussians inherit appearance and rebuilds the higher-order appearance tables only once per refinement event. We evaluated LargeGS on two real UAV surveys from Mill19 and four synthetic configurations from MatrixCity. LargeGS trained 1.53 to 2.11 times as fast as a baseline using the same host offloading policy. Both systems produced similar image quality on held-out views. On Mill19 Building, training time fell from 59.7 to 28.3 minutes while mean peak GPU memory remained below 4.3 GiB. The number of Gaussians selected by individual cameras varied ninefold within this survey, even at a fixed resolution. This variation helps explain why the total population alone cannot predict the communication required for a view. On the larger synthetic aerial scene, LargeGS trained a model with 29.9 million Gaussians on a workstation where GPU-only training ran out of memory, at the cost of higher host memory use than the offloaded baseline.</p>
+                        <p class="pub-summary">LargeGS uses view-adaptive training to accelerate host-offloaded 3D Gaussian splatting for UAV scenes with tens of millions of Gaussians.</p>
                         <div class="pub-meta">
                             <span class="venue">arXiv</span>
                             <span class="year">2026</span>
@@ -115,6 +114,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">BendTwin: Robust Dense-to-Sparse Physical Reconstruction with Bending-Aware Differentiable Spring-Mass Models</h4>
                         <p class="authors">Yixiong Jing*, Qi Wang*, <strong>Lin Chen</strong>, Junwei Jiang, Guangming Wang†, Haibing Wu, Olaf Wysocki, Wanli Ma, Brian Sheil</p>
+                        <p class="pub-summary">BendTwin introduces bending-aware differentiable spring-mass models to reconstruct sparse physical structures from dense observations.</p>
                         <div class="pub-meta">
                             <span class="venue">NeurIPS 2026 Workshop (PUDM)</span>
                             <span class="ccf-rank ccf-a">Outstanding Paper</span>
@@ -135,8 +135,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">InfoLoD: Training-Data-Free Hierarchical 3D Gaussian Splatting via Fisher-Guided View Synthesis</h4>
                         <p class="authors">Zhenyu Xia, Pengcheng Han, <strong>Lin Chen</strong>, Shuhui Bu</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Real-time visualization of massive 3D virtual environments, such as city-scale digital twins and immersive simulations, remains a core challenge in computer graphics. While 3D Gaussian Splatting (3DGS) achieves photorealistic rendering at interactive rates, its explicit Gaussian representation incurs substantial GPU memory overhead, limiting deployment on resource-constrained devices. Existing 3DGS Level-of-Detail (LoD) methods are often data-dependent, requiring access to large collections of original training images, and they rarely adapt to dynamic hardware budgets, leading to unstable performance on low-VRAM GPUs. We present InfoLoD, a data-free and hardware-aware framework for hierarchical LoD construction and large-scale 3DGS rendering. InfoLoD introduces a Fisher-guided self-distillation scheme that uses the Fisher Information Matrix (FIM) to select geometrically valid, information-rich pseudo viewpoints, enabling LoD training directly from a pre-trained 3DGS model without any original images. To operate under strict VRAM constraints, we further propose a budget-aware out-of-core streaming system with spatio-temporal working-set management and resource-adaptive LoD scheduling to balance fidelity and throughput. Experiments on challenging outdoor scenes show that InfoLoD enables stable real-time rendering on resource-constrained GPUs, delivering higher efficiency than prior baselines while maintaining competitive visual quality.</p>
+                        <p class="pub-summary">InfoLoD combines training-data-free distillation with hardware-aware level-of-detail streaming to render large-scale 3D Gaussian scenes in real time on memory-limited GPUs.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE Transactions on Visualization and Computer Graphics (TVCG)</span>
                             <span class="ccf-rank ccf-a">CCF A</span>
@@ -156,8 +155,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">Consistent Photometric Enhancement Network for Remote Sensing Change Detection</h4>
                         <p class="authors">Pengcheng Han, Zhenyu Xia, <strong>Lin Chen</strong>, Boni Hu, Naoufel Werghi, Shuhui Bu</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Change detection performance in remote sensing is highly sensitive to illumination variations between bi-temporal images. In real-world scenarios, low-light conditions and inconsistent brightness often lead to degraded feature representations and unreliable detection results. To address this issue, this paper proposes a Consistent Photometric Enhancement Network (CPEN) for change detection under complex illumination conditions. Unlike conventional low-light enhancement methods applied independently to each image, CPEN explicitly enforces photometric consistency between bi-temporal images before and during an enhancement procedure. The proposed framework applies a low-light compensation mechanism to reduce photometric discrepancies between image pairs, which is followed by a bi-temporal enhancement module that jointly improves brightness while preserving shared structural information. Using the photometrically consistent and enhanced images, a change detection module is employed to extract reliable features and generate accurate change maps.</p>
+                        <p class="pub-summary">CPEN enforces photometric consistency between bi-temporal images to improve remote sensing change detection under complex illumination.</p>
                         <div class="pub-meta">
                             <span class="venue">Remote Sensing</span>
                             <span class="sci-rank">JCR Q1</span>
@@ -176,8 +174,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">CoMA-SLAM: Collaborative Multi-Agent Gaussian SLAM with Geometric Consistency</h4>
                         <p class="authors"><strong>Lin Chen</strong>, Yongxin Su, Jvboxi Wang, Pengcheng Han, Zhenyu Xia, Shuhui Bu, Kun Li, Boni Hu, Shengqi Meng, Guangming Wang</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Although Gaussian scene representation has achieved remarkable success in tracking and mapping, most existing methods are confined to single-agent systems. Current multi-agent solutions typically rely on centralized architectures, which struggle to account for communication bandwidth constraints. Furthermore, the inherent depth ambiguity of 3D Gaussian splatting poses notable challenges in maintaining geometric consistency. To address these challenges, we introduce CoMA-SLAM, the first distributed multi-agent Gaussian SLAM framework. By leveraging 2D Gaussian surfels and robust initialization strategy, CoMA-SLAM enhances tracking accuracy and geometry consistency. It efficiently manages communication bandwidth while dynamically scaling with the number of agents. Through the integration of intra- and inter-loop closure, distributed keyframe optimization and submap centric update, our framework ensures global consistency and robustly alignment. Synthetic and real-world experiments demonstrate that CoMA-SLAM outperforms state-of-the-art methods in pose accuracy, rendering fidelity, and geometric consistency while maintaining competitive efficiency across distributed multi-agent systems. Notably, by avoiding data transmission to a centralized server, our method reduces communication bandwidth by 99.8% compared to centralized approaches.</p>
+                        <p class="pub-summary">CoMA-SLAM distributes multi-agent Gaussian SLAM to improve geometric consistency while reducing communication bandwidth by 99.8% over centralized approaches.</p>
                         <div class="pub-meta">
                             <span class="venue">AAAI Conference on Artificial Intelligence (AAAI)</span>
                             <span class="ccf-rank ccf-a">CCF A</span>
@@ -196,8 +193,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">GauS-SLAM: Dense RGB-D SLAM with Gaussian Surfels</h4>
                         <p class="authors">Yongxin Su, <strong>Lin Chen</strong>, Kaiting Zhang, Zhongliang Zhao, Chenfeng Hou, Ziping Yu</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">We propose GauS-SLAM, a dense RGB-D SLAM system that leverages 2D Gaussian surfels to achieve robust tracking and high-fidelity mapping. Our investigations reveal that Gaussian-based scene representations exhibit geometry distortion under novel viewpoints, which significantly degrades the accuracy of Gaussian-based tracking methods. These geometry inconsistencies arise primarily from the depth modeling of Gaussian primitives and the mutual interference between surfaces during the depth blending. To address these, we propose a 2D Gaussian-based incremental reconstruction strategy coupled with a Surface-aware Depth Rendering mechanism, which significantly enhances geometry accuracy and multi-view consistency. Additionally, the proposed local map design dynamically isolates visible surfaces during tracking, mitigating misalignment caused by occluded regions in global maps while maintaining computational efficiency with increasing Gaussian density. Extensive experiments across multiple datasets demonstrate that GauS-SLAM outperforms comparable methods, delivering superior tracking precision and rendering fidelity.</p>
+                        <p class="pub-summary">GauS-SLAM combines 2D Gaussian surfels with surface-aware depth rendering for accurate RGB-D tracking and high-fidelity mapping.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE Robotics and Automation Letters (RA-L)</span>
                             <span class="sci-rank">JCR Q1</span>
@@ -217,6 +213,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">FusionGaussian: Incremental 3-D Gaussian Splatting for Large-Scale Aerial Photogrammetry</h4>
                         <p class="authors">Zhenyu Xia, Pengcheng Han, <strong>Lin Chen</strong>, Boni Hu, Shuhui Bu</p>
+                        <p class="pub-summary">FusionGaussian applies incremental 3D Gaussian splatting to large-scale aerial photogrammetry.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (JSTARS)</span>
                             <span class="sci-rank">JCR Q1</span>
@@ -239,8 +236,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">Cluster-ALIV: Aerial LiDAR-Inertia-Visual Dense Reconstruction for Cluster UAV</h4>
                         <p class="authors">Xiaohan Li, Jie Zhang, Shuhui Bu, <strong>Lin Chen</strong>, Kun Li, Zhenyu Xia</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Uncrewed Aerial Vehicles (UAVs) equipped with LiDAR, camera, and Inertial Measurement Unit sensors are increasingly utilized for real-time dense reconstruction in large-scale rescue operations and environmental monitoring, among others. However, achieving algorithmic robustness remains challenging due to the UAVs' high-speed flight and rapid pose changes. Additionally, energy constraints on individual UAVs can be mitigated through multi-UAV collaboration, improving operational efficiency. Nevertheless, when faced with unknown environments or the loss of Global Navigation Satellite System signal, most multi-UAV dense reconstruction systems can't work, making it hard to construct a global consistent map. In this letter, we propose Cluster-ALIV, a real-time dense reconstruction system for multiple UAVs that effectively supports aerial, large-scale scenarios with lost global positioning and weak co-visibility of LiDAR or vision. The system integrates LiDAR-Inertial-Visual odometry through multi-sensor fusion to generate accurate, gravity-aligned, colorized LiDAR point clouds and visual information with scale. Overall, in the Cluster-ALIV, each UAV executes a LiDAR-Inertial-Visual odometry, transmitting point cloud and visual data to a ground server, where multi-UAV joint optimization is performed through LiDAR post-processing, visual post-processing, and normal distributions transform refinement. Extensive experiments demonstrate that our system can efficiently construct large-scale dense map in real time with high accuracy and robustness.</p>
+                        <p class="pub-summary">Cluster-ALIV fuses LiDAR, inertial, and visual measurements for real-time multi-UAV reconstruction in GNSS-denied environments with weak cross-agent co-visibility.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE Robotics and Automation Letters (RA-L)</span>
                             <span class="sci-rank">JCR Q1</span>
@@ -259,8 +255,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">CODE: COllaborative Visual-UWB SLAM for Online Large-Scale Metric DEnse Mapping</h4>
                         <p class="authors"><strong>Lin Chen</strong>, Xuan Jia, Shuhui Bu*, Guangming Wang*, Kun Li, Zhenyu Xia, Xiaohan Li, Pengcheng Han, Xuefeng Cao</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">This paper presents a novel collaborative online dense mapping system for multiple Unmanned Aerial Vehicles (UAVs). The system confers two primary benefits: it facilitates simultaneous UAVs co-localization and real-time dense map reconstruction, and it recovers the metric scale even in GNSS-denied conditions. To achieve these advantages, Ultrawideband (UWB) measurements, monocular Visual Odometry (VO), and co-visibility observations are jointly employed to recover both relative positions and global UAV poses, thereby ensuring optimality at both local and global scales. In the proposed methodology, a two-stage optimization strategy is proposed to reduce optimization burden. Initially, relative Sim3 transformations among UAVs are swiftly estimated, with UWB measurements facilitating metric scale recovery in the absence of GNSS. Subsequently, a global pose optimization is performed to effectively mitigate cumulative drift. By integrating UWB, VO, and co-visibility data within this framework, both local geometric consistency and global pose accuracy are robustly maintained. Through comprehensive simulation and empirical real-world testing, we demonstrate that our system not only improves UAV positioning accuracy in challenging scenarios but also facilitates the high-quality, online integration of dense point clouds in large-scale areas.</p>
+                        <p class="pub-summary">CODE combines visual odometry, UWB measurements, and co-visibility observations for metric-scale online dense mapping and co-localization across multiple UAVs.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</span>
                             <span class="ccf-rank">CCF C</span>
@@ -276,8 +271,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">G<sup>2</sup>-Mapping: General Gaussian Mapping for Monocular, RGB-D, and LiDAR-Inertial-Visual Systems</h4>
                         <p class="authors"><strong>Lin Chen</strong>, Boni Hu, Jvboxi Wang, Shuhui Bu, Guangming Wang, Pengcheng Han</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">In this paper, we introduce G2-Mapping, a novel method to comprehensively support online monocular, RGB-D, and LiDAR-Inertial-Visual systems, employing 3D Gaussian points as scene representation. There are several issues when applying 3D Gaussian splatting (3DGS) techniques to simultaneous localization and mapping (SLAM): 1) for monocular, the lack of depth information makes scene initialization difficult and large baseline positioning challenging; 2) differentiable rendering with respect to depth and pose has not been implemented in 3DGS, making it difficult to directly apply to the SLAM system; 3) strategy for updating the scene with incoming online frames is not present, which may lead to memory overflow. In order to overcome problems mentioned above, we formulate a mathematical derivation and propose a differentiable rendering approach that leverages both depth and color to optimize the scene and pose. We introduce a simplified odometry that provides a metric depth estimation for monocular and enhance the low-overlap scene availability. A scale consistency and uncertainty weighted optimization is further proposed to eliminate the impact of inaccurate depth prediction. Our proposed scene updating strategy effectively prevents rapid memory growth. Tracking and mapping are performed alternatively to achieve precise localization and synchronous high-fidelity map reconstruction. Extensive experiments demonstrate that our G2-Mapping surpasses feature-based SLAM in localization precision and exceeds state-of-the-art neural SLAM methods in the fidelity of view synthesis.</p>
+                        <p class="pub-summary">G²-Mapping supports monocular, RGB-D, and LiDAR-inertial-visual systems through Gaussian mapping with differentiable depth-and-color optimization.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE Transactions on Automation Science and Engineering (TASE)</span>
                             <span class="ccf-rank">CCF B</span>
@@ -297,8 +291,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">OriLoc: Unlimited-FoV and Orientation-Free Cross-View Geolocalization</h4>
                         <p class="authors">Boni Hu, Haowei Li, Shuhui Bu, <strong>Lin Chen</strong>, Pengcheng Han</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Cross-view image-based geolocalization enables accurate, drift-free navigation without external positioning signals, crucial for UAV delivery and disaster relief. However, existing research primarily focuses on ground panoramic images with known orientations, while real-world scenarios involve unknown orientations and limited field of view (FoV), creating a research-application gap. We introduce OriLoc, an innovative cross-view geolocalization method integrating sophisticated orientation estimation for limited FoV and arbitrary orientation scenarios. Our approach employs a dual-weighted soft-margin triplet loss with hard sample mining to extract discriminative features. Additionally, we develop an orientation estimation module using convolution-based sliding windows to assess similarity between satellite-view and query embeddings. The method demonstrates superior performance on three challenging datasets spanning commercial, residential, urban, and suburban areas across two continents. Results show that hard sample mining combined with appropriate learning objectives significantly enhances geolocalization for limited FoV and orientation-free images. Our orientation estimation module achieves remarkable accuracy when integrated with attention embeddings prior to polar transformation.</p>
+                        <p class="pub-summary">OriLoc estimates orientation and mines hard samples to enable cross-view geolocalization with limited fields of view and arbitrary orientations.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (JSTARS)</span>
                             <span class="sci-rank">JCR Q1</span>
@@ -322,8 +315,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">AutoFusion: Autonomous Visual Geolocation and Online Dense Reconstruction for UAV Cluster</h4>
                         <p class="authors">Yizhu Zhang, Shuhui Bu, Yifei Dong, Yu Zhang, Kun Li, <strong>Lin Chen</strong></p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Real-time dense reconstruction using Unmanned Aerial Vehicle (UAV) is becoming increasingly popular in large-scale rescue and environmental monitoring tasks. However, due to the energy constraints of a single UAV, the efficiency can be greatly improved through the collaboration of multi-UAVs. Nevertheless, when faced with unknown environments or the loss of Global Navigation Satellite System (GNSS) signal, most multi-UAV SLAM systems can't work, making it hard to construct a global consistent map. In this paper, we propose a real-time dense reconstruction system called AutoFusion for multiple UAVs, which robustly supports scenarios with lost global positioning and weak co-visibility. A method for Visual Geolocation and Matching Network (VGMN) is suggested by constructing a graph convolutional neural network as a feature extractor. It can acquire geographical location information solely through images. We also present a real-time dense reconstruction framework for multi-UAV with autonomous visual geolocation. UAV agents send images and relative positions to the ground server, which processes the data using VGMN for multi-agent geolocation optimization, including initialization, pose graph optimization, and map fusion. Extensive experiments demonstrate that our system can efficiently and stably construct large-scale dense maps in real-time with high accuracy and robustness.</p>
+                        <p class="pub-summary">AutoFusion combines visual geolocation with real-time map fusion for multi-UAV dense reconstruction in GNSS-denied environments.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE International Conference on Robotics and Automation (ICRA)</span>
                             <span class="ccf-rank">CCF B</span>
@@ -342,8 +334,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">CurriculumLoc: Enhancing Cross-Domain Geolocalization Through Multistage Refinement</h4>
                         <p class="authors">Boni Hu, <strong>Lin Chen</strong>, Runjian Chen, Shuhui Bu, Pengcheng Han, Haowei Li</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Cross-domain geolocalization, which aims to estimate the geographical location of a query image based on a reference image from a different domain, is a challenging task due to the significant domain gap between the reference and query images. Existing methods typically focus on aligning the visual features of the two images, but overlook the domain-specific characteristics that can be exploited to enhance the geolocalization performance. In this paper, we propose CurriculumLoc, a multistage refinement framework for cross-domain geolocalization. Our method first aligns the visual features of the two images using a feature alignment network. Then, we introduce a curriculum learning strategy to progressively refine the geolocalization results. Specifically, we first train a coarse geolocalization model using a small dataset with limited domain gap. Subsequently, we fine-tune the model using a larger dataset with a larger domain gap. Finally, we perform a post-processing step to further improve the geolocalization accuracy. Extensive experiments demonstrate that our method achieves state-of-the-art performance on the challenging cross-domain geolocalization task.</p>
+                        <p class="pub-summary">CurriculumLoc uses multistage curriculum learning to refine cross-domain geolocalization across increasingly large domain gaps.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE Transactions on Geoscience and Remote Sensing (TGRS)</span>
                             <span class="sci-rank">JCR Q1</span>
@@ -366,8 +357,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">HybridFusion: LiDAR and Vision Cross-Source Point Cloud Fusion</h4>
                         <p class="authors">Yu Wang, Shuhui Bu, <strong>Lin Chen</strong>, Yifei Dong, Kun Li, Xuefeng Cao, Ke Li, Jie Jin</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Recently, cross-source point cloud registration from different sensors has become a significant research focus. Although current methods have advanced homogenous point cloud registration, challenges persist in the cross-source domain due to varying point cloud densities from different sensors and missing points caused by different viewing angles, which have hindered its development. To address these issues, we propose HybridFusion, a novel algorithm designed specifically for cross-source point cloud registration in outdoor large-scale scenes, accommodating various sensors and viewing angles. Due to the unique characteristics of point clouds, it is not a singular module, but rather a coarse-to-fine process. To extract similarity information from cross-source point clouds, local patches of the point cloud are subjected to similarity matching. Subsequently, precise alignment is performed using their distinctive features, including 2D boundary points. Finally, the poses obtained from multiple patches are fused to achieve the final registration. Our proposed approach is extensively evaluated through both qualitative and quantitative experiments with existing methods. Additionally, a novel metric for point cloud completion is introduced. The results establish our method as the state-of-the-art solution for cross-source point cloud registration, with a remarkable 70% increase in accuracy compared to recent approaches.</p>
+                        <p class="pub-summary">HybridFusion registers cross-source point clouds in outdoor scenes through a coarse-to-fine pipeline robust to varying sensor densities and viewpoints.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE Robotics and Automation Letters (RA-L)</span>
                             <span class="sci-rank">JCR Q1</span>
@@ -386,8 +376,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">Fast Tree Detection and Counting on UAVs for Sequential Aerial Images with Generating Orthophoto Mosaicing</h4>
                         <p class="authors">Pengcheng Han, Cunbao Ma, Jian Chen, <strong>Lin Chen</strong>, Shuhui Bu, Shibiao Xu, Yong Zhao, Chenhua Zhang, Tatsuya Hagino</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Individual tree counting (ITC) is a popular topic in the remote sensing application field. The number and planting density of trees are significant for estimating the yield and for further planning, etc. Although existing studies have already achieved great performance on tree detection with satellite imagery, the quality is often negatively affected by clouds and heavy fog, which limits the application of high-frequency inventory. Nowadays, with ultra high spatial resolution and convenient usage, Unmanned Aerial Vehicles (UAVs) have become promising tools for obtaining statistics from plantations. However, for large scale areas, a UAV cannot capture the whole region of interest in one photo session. In this paper, a real-time orthophoto mosaicing-based tree counting framework is proposed to detect trees using sequential aerial images, which is very effective for fast detection of large areas. Firstly, to guarantee the speed and accuracy, a multi-planar assumption constrained graph optimization algorithm is proposed to estimate the camera pose and generate orthophoto mosaicing simultaneously. Secondly, to avoid time-consuming box or mask annotations, a point supervised method is designed for tree counting task, which greatly speeds up the entire workflow. We demonstrate the effectiveness of our method by performing extensive experiments on oil-palm and acacia trees. To avoid the delay between data acquisition and processing, the proposed framework algorithm is embedded into the UAV for completing tree counting tasks, which also reduces the quantity of data transmission from the UAV system to the ground station.</p>
+                        <p class="pub-summary">A real-time framework combines orthophoto mosaicing with point-supervised learning for onboard UAV tree detection and counting.</p>
                         <div class="pub-meta">
                             <span class="venue">Remote Sensing</span>
                             <span class="sci-rank">JCR Q1</span>
@@ -410,8 +399,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">RTSfM: Real-Time Structure From Motion for Mosaicing and DSM Mapping of Sequential Aerial Images With Low Overlap</h4>
                         <p class="authors">Yong Zhao, <strong>Lin Chen</strong>, Xishan Zhang, Shibiao Xu, Shuhui Bu, Hongkai Jiang, Pengcheng Han, Ke Li, Gang Wan</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Inspired by simultaneous localization and mapping (SLAM) style workflow, this article presented an online sequential structure from motion (SfM) solution for high-frequency video and large baseline high-resolution aerial images with high efficiency and novel precision. First, as traditional SLAM systems are not good in processing low overlap images, based on our novel hierarchical feature matching paradigm with multihomography and BoW, we proposed a robust tracking method where the relative pose and its scale are estimated separately followed by a joint optimization by considering both perspective-n-point (PnP) and epipolar constraints. Second, to further optimize the camera poses for the sparse map and dense pointcloud reconstruction, we provided a graph-based optimization with reprojection and GPS constraints, which make the camera trajectory and map georeferenced. We also incrementally generated the dense point cloud in real time from keyframes after local mapping optimization. Finally, we use a publicly available aerial image dataset with sequences of different environments, to evaluate the effectiveness of the proposed method, meanwhile, the robust performance of our solution is demonstrated with applications of high-quality aerial images mosaic and digital surface model (DSM) reconstruction in real time.</p>
+                        <p class="pub-summary">RTSfM performs online sequential structure from motion on low-overlap aerial imagery to produce georeferenced mosaics, dense point clouds, and DSMs in real time.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE Transactions on Geoscience and Remote Sensing (TGRS)</span>
                             <span class="sci-rank">JCR Q1</span>
@@ -430,8 +418,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">Svar: A Tiny C++ Header Brings Unified Interface for Multiple Programming Languages</h4>
                         <p class="authors">Yong Zhao, Pengcheng Zhao, Shibiao Xu, <strong>Lin Chen</strong>, Pengcheng Han, Shuhui Bu, Hongkai Jiang</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">There are numerous types of programming languages developed in the last decades, and most of them provide interface to call C++ or C for high efficiency implementation. The motivation of Svar is to design an efficient, light-weighted and general middle-ware for multiple languages, meanwhile, brings the dynamism features from script language to C++ in a straightforward way. Firstly, a Svar class with JSON like data structure is designed to hold everything exists in C++, including basic values, functions or user defined classes and objects. Secondly, arguments are auto cast to and from Svar efficiently with compile time pointers, references and shared_ptr detection. Thirdly, classes and functions are binded with string names to support reflection, which means all functions and classes in a shared library can be exported to a Svar object, which also calls a Svar module. The Svar modules can be accessed by different languages and this paper demonstrates how to import and use a Svar module in Python and Node.js. Moreover, the Svar modules or even a python module can also be imported by C++ at runtime, which makes C++ easier to compile and use since headers are not required anymore. We compare the performance of Svar with two state-of-the-art binding tool for Python and Node.js, and the result demonstrates that Svar is efficient, elegant and general.</p>
+                        <p class="pub-summary">Svar provides a lightweight C++ header with a unified, dynamically typed interface for sharing functions and objects across programming languages.</p>
                         <div class="pub-meta">
                             <span class="venue">arXiv</span>
                             <span class="year">2021</span>
@@ -454,8 +441,7 @@
                     <div class="pub-content">
                         <h4 class="pub-title">DenseFusion: Large-Scale Online Dense Pointcloud and DSM Mapping for UAVs</h4>
                         <p class="authors"><strong>Lin Chen</strong>, Yong Zhao, Shibiao Xu, Shuhui Bu, Pengcheng Han, Gang Wan</p>
-                        <button class="toggle-abstract" onclick="toggleAbstract(this)">Show Abstract</button>
-                        <p class="abstract">Large-scale online dense point cloud and digital surface model (DSM) mapping is a challenging task for unmanned aerial vehicles (UAVs). Existing methods either focus on single-view reconstruction or require a large number of images, which are not suitable for UAVs with limited onboard storage and computational resources. In this paper, we propose a large-scale online dense point cloud and DSM mapping method for UAVs. Our method is based on the DenseFusion framework, which is a state-of-the-art method for large-scale online dense point cloud and DSM mapping. Our method is evaluated on the public dataset, and the results show that our method is able to achieve a high-quality mapping result with a small number of images.</p>
+                        <p class="pub-summary">DenseFusion enables resource-constrained UAVs to build large-scale dense point clouds and DSMs online.</p>
                         <div class="pub-meta">
                             <span class="venue">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</span>
                             <span class="ccf-rank">CCF C</span>
@@ -480,13 +466,13 @@
                         <p class="work-period">March 2022 – Present</p>
                     </div>
                 </div>
-                <p class="work-description">Leading the development of real-time mapping solutions based on SLAM and SfM technologies, generating orthoimages, elevation maps, and 3D point clouds in real-time. The system supports both Linux and Windows platforms with x64/aarch64 architectures, serving multiple universities and research institutes.</p>
+                <p class="work-description">I lead the development of real-time SLAM and SfM mapping software that produces orthoimages, elevation models, and dense point clouds on Linux and Windows. The system has been deployed at universities and research institutes.</p>
 
                 <div class="work-projects">
                     <div class="project-item">
                         <div class="project-content">
                             <h4>SIBITU Real-time Mapping System</h4>
-                            <p>A comprehensive real-time mapping solution that generates high-quality orthoimages (DOM) and digital elevation models (DEM) from UAV imagery. The system processes sequential aerial images in real-time, providing instant mapping results for various applications.</p>
+                            <p>Real-time UAV processing that produces orthoimages and digital elevation models from sequential aerial imagery.</p>
                         </div>
                         <div class="project-media">
                             <div class="comparison-container">
@@ -501,7 +487,7 @@
                     <div class="project-item">
                         <div class="project-content">
                             <h4>Cluster Real-time Reconstruction</h4>
-                            <p>Multi-UAV collaborative reconstruction system that enables real-time 3D mapping across large areas. The cluster system coordinates multiple drones to capture overlapping imagery, processing data in real-time to generate comprehensive 3D models and point clouds.</p>
+                            <p>Collaborative multi-UAV reconstruction that fuses overlapping imagery into large-area 3D models and point clouds.</p>
                         </div>
                         <div class="project-media">
                             <div class="video-container">
@@ -513,7 +499,7 @@
                     <div class="project-item">
                         <div class="project-content">
                             <h4>Self-organizing UAV Cluster Formation</h4>
-                            <p>An autonomous UAV swarm system that enables self-organizing formation flight patterns. The system allows multiple drones to coordinate their movements, maintain formation, and adapt to environmental changes without centralized control.</p>
+                            <p>Decentralized coordination for autonomous formation flight and adaptation to changing environments.</p>
                         </div>
                         <div class="project-media">
                             <img src="image/work_sibitu_cluster.png" alt="UAV Cluster" onclick="openModal(this)">
@@ -523,7 +509,7 @@
                     <div class="project-item">
                         <div class="project-content">
                             <h4>Agent-driven UAV Formation</h4>
-                            <p>An intelligent multi-agent system that enables autonomous mission planning and execution for UAV clusters. The system uses AI agents to coordinate complex flight missions, optimize resource allocation, and ensure mission success through adaptive decision-making.</p>
+                            <p>Agent-based mission planning and coordination for complex UAV formation operations.</p>
                         </div>
                         <div class="project-media">
                             <img src="image/work_sibitu_agent.png" alt="Agent System" onclick="openModal(this)">
@@ -540,13 +526,13 @@
                         <p class="work-period">August 2024 – Present</p>
                     </div>
                 </div>
-                <p class="work-description">Collaborating with the Computer Vision Life platform, responsible for combining 3DGS and LIVO, exploring various approaches including depth constraints, 2D Gaussian representations, and pose re-optimization to enhance reconstruction quality. Later led the development of the SLAMiBot laser-vision product, creating a comprehensive solution that includes a LiDAR+Camera+RTK integrated data acquisition device with internal hardware-synchronized triggering, accompanied by supporting mobile applications, scanning gimbals, and LIVO-3DGS post-processing software.</p>
+                <p class="work-description">I work with the Computer Vision Life platform on 3DGS and LiDAR-inertial-visual reconstruction, and led the SLAMiBot product from synchronized multi-sensor hardware to mobile software and post-processing.</p>
 
                 <div class="work-projects">
                     <div class="project-item">
                         <div class="project-content">
                             <h4>SLAMiBot Hardware System</h4>
-                            <p>Multi-sensor time synchronization system with hardware triggering, featuring customizable exposure control and white balance adjustment. The integrated LiDAR+Camera+RTK device ensures precise temporal alignment across all sensors for accurate data fusion.</p>
+                            <p>A hardware-synchronized LiDAR, camera, and RTK device with configurable exposure and white balance.</p>
                         </div>
                         <div class="project-media">
                             <img src="image/work_cvlife_slamibot.png" alt="SLAMiBot Device" onclick="openModal(this)">
@@ -556,7 +542,7 @@
                     <div class="project-item">
                         <div class="project-content">
                             <h4>Real-time Mobile Application</h4>
-                            <p>Real-time display of colorized point clouds constructed by LiDAR, with comprehensive system status monitoring capabilities. The mobile app provides intuitive control and visualization for field operations.</p>
+                            <p>Field software for real-time colorized point-cloud visualization, device control, and system monitoring.</p>
                         </div>
                         <div class="project-media">
                             <img src="image/work_cvlife_slamibot_app.png" alt="Mobile App" onclick="openModal(this)">
@@ -566,7 +552,7 @@
                     <div class="project-item">
                         <div class="project-content">
                             <h4>Adaptive Scanning Gimbal</h4>
-                            <p>Efficient sweep mapping mode that automatically adjusts angles based on flight altitude and speed, ensuring consistent strip overlap rates unaffected by motion. The gimbal system optimizes scanning coverage and data quality.</p>
+                            <p>A scanning gimbal that adjusts its sweep using flight altitude and speed to maintain consistent coverage.</p>
                         </div>
                         <div class="project-media">
                             <video width="100%" height="auto" controls>
@@ -585,7 +571,7 @@
                         <p class="work-period">February 2023 – Present</p>
                     </div>
                 </div>
-                <p class="work-description">Developed and deployed a fully automated quantitative trading system for live trading, encompassing automatic data acquisition, strategy development, backtesting, live trading execution, and performance analysis throughout the complete workflow.</p>
+                <p class="work-description">I built and operate an automated quantitative trading system covering data acquisition, strategy research, backtesting, execution, and performance analysis.</p>
             </div>
         </section>
     </main>
@@ -605,19 +591,6 @@
     </div>
 
     <script>
-        function toggleAbstract(button) {
-            const abstract = button.nextElementSibling;
-            const isExpanded = abstract.classList.contains('expanded');
-
-            if (isExpanded) {
-                abstract.classList.remove('expanded');
-                button.textContent = 'Show Abstract';
-            } else {
-                abstract.classList.add('expanded');
-                button.textContent = 'Hide Abstract';
-            }
-        }
-
         function openModal(img) {
             const modal = document.getElementById('imageModal');
             const modalImg = document.getElementById('modalImage');
